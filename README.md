@@ -2,6 +2,8 @@
 
 This repo provisions an AWS EKS cluster (private nodes) with a baseline managed node group plus Karpenter for autoscaling.
 
+An Azure AKS equivalent with autoscaling and a spot-backed user pool is available in the [`azure/`](azure/) folder.
+
 ## Prerequisites
 - Terraform installed
 - AWS CLI installed and authenticated (`aws sts get-caller-identity`)
@@ -15,6 +17,16 @@ This repo provisions an AWS EKS cluster (private nodes) with a baseline managed 
 ```bash
 terraform init
 terraform apply
+```
+
+### Azure AKS (Terraform)
+```bash
+cd azure
+terraform init
+terraform apply
+
+az aks get-credentials --resource-group <RESOURCE_GROUP> --name <CLUSTER_NAME>
+kubectl get nodes
 ```
 ## Connect kubectl to the cluster
 ```bash
